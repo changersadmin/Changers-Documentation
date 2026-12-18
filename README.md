@@ -8,6 +8,7 @@ Welcome to the Changers platform documentation. Changers is a global network for
 - [Policies](policies/) — Privacy, terms, safeguarding, code of conduct
 - [Guides](guides/) — How-to guides for clubs, projects, events, tools
 - [Contributing](contributing/) — How to contribute to the platform
+- [Engineering](engineering/) — Requirements and threat model
 
 ## What is Changers?
 
