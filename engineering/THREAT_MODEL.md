@@ -49,7 +49,8 @@ This document describes what Changers protects, who might attack it, and the con
 
 - **Threat:** User content (posts, comments, documents, code snippets, designs) runs script in other users' browsers.
 - **Controls:** React escapes output by default. Content Security Policy in `next.config.ts` restricts sources, sets `frame-ancestors 'none'`, and limits `connect-src` to the Appwrite origin.
-- **Residual risk:** `script-src` still allows `'unsafe-inline'`, which weakens the CSP. Planned fix: per-request nonces in middleware, then remove `'unsafe-inline'`. This is the highest-priority hardening item.
+- **Controls (current):** `proxy.ts` generates a per-request nonce. `script-src` is `'self' 'nonce-…'` with no `'unsafe-inline'`. Next.js applies the nonce to its own scripts, and the root layout applies it to the theme bootstrap script. Verified in a browser with zero CSP violations on `/` and `/dsar`.
+- **Residual risk:** `style-src` still allows `'unsafe-inline'` because the app uses inline style attributes. Inline scripts must take the nonce. Any new inline `<script>` needs the nonce from `x-nonce`, or it will be blocked.
 
 ### 4.4 Clickjacking and transport
 
@@ -93,8 +94,7 @@ This document describes what Changers protects, who might attack it, and the con
 
 ## 5. Open items ranked by risk
 
-1. Remove `'unsafe-inline'` from `script-src` (nonce-based CSP).
-2. Rotate the Appwrite server API key.
+1. Rotate the Appwrite server API key.
 3. Confirm Appwrite collection permissions match the ownership rules.
 4. Add shared-store rate limiting for sign-in and contact forms, if abuse appears.
 5. Upgrade `zod` to 4.x.
